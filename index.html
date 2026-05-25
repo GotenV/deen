@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120807" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Deen — Islam App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs"></div>
+
+  <main class="phone">
+    <div class="notch"></div>
+
+    <header class="topbar">
+      <div>
+        <p class="muted small" id="locationText">Zürich · Heute</p>
+        <h1>Deen</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Suchen">⌕</button>
+        <button class="icon-btn" id="notifyBtn" aria-label="Benachrichtigung">◌</button>
+      </div>
+    </header>
+
+    <section id="home" class="screen active">
+      <div class="grid two">
+        <article class="card hero-card">
+          <span class="icon">🕌</span>
+          <p class="muted">Nächstes Gebet</p>
+          <h2 id="nextPrayerName">Lädt…</h2>
+          <p class="big-time" id="nextPrayerTime">--:--</p>
+          <p class="muted" id="countdown">Bitte warten</p>
+        </article>
+        <article class="card hero-card">
+          <span class="icon">🧭</span>
+          <p class="muted">Qibla</p>
+          <h2 id="qiblaDegree">--°</h2>
+          <p class="muted">Richtung Makkah</p>
+          <button class="mini-btn" onclick="openTab('qibla')">Öffnen</button>
+        </article>
+      </div>
+
+      <div class="section-title">
+        <h3>Gebetszeiten</h3>
+        <span id="dateText"></span>
+      </div>
+      <div class="glass-list" id="prayerList"></div>
+
+      <div class="section-title">
+        <h3>Heute</h3>
+        <span>Deutsch · Türkçe · العربية</span>
+      </div>
+      <div class="stack">
+        <button class="wide-tile" onclick="openTab('quran')">
+          <span>📖</span>
+          <div><b>Qur’an lesen</b><small>Arabisch + Deutsch + Türkisch</small></div>
+          <em>›</em>
+        </button>
+        <button class="wide-tile" onclick="openTab('duas')">
+          <span>🤲</span>
+          <div><b>Morgen & Abend Duas</b><small>Schutz, Schlafen, Essen, Reise</small></div>
+          <em>›</em>
+        </button>
+        <button class="wide-tile" onclick="openTab('hadith')">
+          <span>⭐</span>
+          <div><b>Hadith des Tages</b><small>Wichtige Erinnerungen</small></div>
+          <em>›</em>
+        </button>
+        <button class="wide-tile" onclick="openTab('alphabet')">
+          <span>ا</span>
+          <div><b>Arabisches Alphabet</b><small>Buchstaben mit lateinischer Aussprache</small></div>
+          <em>›</em>
+        </button>
+      </div>
+    </section>
+
+    <section id="quran" class="screen">
+      <div class="section-title">
+        <h3>Qur’an</h3>
+        <span>114 Suren</span>
+      </div>
+      <input class="search" id="surahSearch" placeholder="Sure suchen…" />
+      <div class="glass-list" id="surahList"></div>
+
+      <div class="reader" id="reader">
+        <div class="reader-head">
+          <button onclick="closeReader()">×</button>
+          <h3 id="readerTitle">Sure</h3>
+          <button onclick="playSurah()">▶</button>
+        </div>
+        <div id="ayahList"></div>
+      </div>
+    </section>
+
+    <section id="duas" class="screen">
+      <div class="section-title">
+        <h3>Duas & Adhkar</h3>
+        <span>Wichtig täglich</span>
+      </div>
+      <div class="grid two" id="duaCategories"></div>
+      <div class="glass-list" id="duaList"></div>
+    </section>
+
+    <section id="hadith" class="screen">
+      <div class="section-title">
+        <h3>Hadithe</h3>
+        <span>Täglich</span>
+      </div>
+      <article class="card hadith-card">
+        <p class="arabic">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</p>
+        <h2>Die Taten sind nur entsprechend den Absichten.</h2>
+        <p class="muted">Ameller niyetlere göredir.</p>
+        <small>Sahih al-Bukhari 1</small>
+      </article>
+      <div class="glass-list" id="hadithList"></div>
+    </section>
+
+    <section id="tasbih" class="screen">
+      <div class="section-title">
+        <h3>Tasbih Counter</h3>
+        <span>Dhikr</span>
+      </div>
+      <article class="counter-card">
+        <p id="dhikrName">Subhanallah</p>
+        <h2 id="tasbihCount">0</h2>
+        <div class="counter-actions">
+          <button onclick="resetTasbih()">Reset</button>
+          <button onclick="addTasbih()">+1</button>
+        </div>
+      </article>
+      <div class="grid two">
+        <button class="card dhikr-btn" onclick="setDhikr('Subhanallah')">Subhanallah<br><small>33x</small></button>
+        <button class="card dhikr-btn" onclick="setDhikr('Alhamdulillah')">Alhamdulillah<br><small>33x</small></button>
+        <button class="card dhikr-btn" onclick="setDhikr('Allahu Akbar')">Allahu Akbar<br><small>34x</small></button>
+        <button class="card dhikr-btn" onclick="setDhikr('La ilaha illa Allah')">La ilaha illa Allah<br><small>100x</small></button>
+      </div>
+    </section>
+
+
+    <section id="alphabet" class="screen">
+      <div class="section-title">
+        <h3>Arabisches Alphabet</h3>
+        <span>Arabisch → Latein</span>
+      </div>
+      <article class="card alphabet-intro">
+        <h2>Einfach lernen</h2>
+        <p class="muted">Jeder Buchstabe mit lateinischer Aussprache, deutscher Erklärung und türkischer Hilfe.</p>
+      </article>
+      <div class="alphabet-grid" id="alphabetGrid"></div>
+    </section>
+
+    <section id="qibla" class="screen">
+      <div class="section-title">
+        <h3>Qibla</h3>
+        <span>Kompass</span>
+      </div>
+      <article class="qibla-card">
+        <div class="compass">
+          <div class="needle" id="needle"></div>
+          <span>🕋</span>
+        </div>
+        <h2 id="qiblaInfo">Standort erlauben</h2>
+        <p class="muted">Die Richtung wird mit deinem Standort berechnet.</p>
+        <button class="primary" onclick="getQibla()">Qibla berechnen</button>
+      </article>
+    </section>
+
+    <section id="ramadan" class="screen">
+      <div class="section-title">
+        <h3>Ramadan</h3>
+        <span>Tracker</span>
+      </div>
+      <div class="grid two">
+        <article class="card"><p class="muted">Suhoor</p><h2 id="suhoorTime">--:--</h2></article>
+        <article class="card"><p class="muted">Iftar</p><h2 id="iftarTime">--:--</h2></article>
+      </div>
+      <div class="glass-list">
+        <button class="wide-tile"><span>🌙</span><div><b>Fasten Tracker</b><small>Heute als gefastet markieren</small></div><em>✓</em></button>
+        <button class="wide-tile"><span>📖</span><div><b>Qur’an Ziel</b><small>1 Juz pro Tag</small></div><em>›</em></button>
+        <button class="wide-tile"><span>🤲</span><div><b>Dua Liste</b><small>Vor Iftar lesen</small></div><em>›</em></button>
+      </div>
+    </section>
+
+    <section id="settings" class="screen">
+      <div class="section-title">
+        <h3>Settings</h3>
+        <span>App</span>
+      </div>
+      <div class="glass-list">
+        <label class="setting-row">Sprache
+          <select id="langSelect" onchange="setLanguage(this.value)">
+            <option value="de">Deutsch</option>
+            <option value="tr">Türkçe</option>
+            <option value="ar">العربية</option>
+          </select>
+        </label>
+        <label class="setting-row">Gebetszeiten
+          <input id="cityInput" value="Zürich / Diyanet" disabled />
+        </label>
+        <label class="setting-row">Quelle
+          <input id="countryInput" value="namazvakitleri.diyanet.gov.tr" disabled />
+        </label>
+        <button class="primary" onclick="loadPrayerTimes()">Diyanet Zeiten aktualisieren</button>
+        <a class="source-link" href="https://namazvakitleri.diyanet.gov.tr/tr-TR/14547/zurih-namaz-vakitleri" target="_blank" rel="noopener">Quelle: Diyanet Zürich · lokale Diyanet-Tabelle</a>
+      </div>
+      <p class="muted footer-note">Für GitHub Pages: Dateien hochladen, Settings → Pages → Deploy from branch.</p>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav active" data-tab="home" onclick="openTab('home')">⌂<small>Home</small></button>
+      <button class="nav" data-tab="quran" onclick="openTab('quran')">📖<small>Qur’an</small></button>
+      <button class="nav" data-tab="duas" onclick="openTab('duas')">🤲<small>Duas</small></button>
+      <button class="nav" data-tab="tasbih" onclick="openTab('tasbih')">📿<small>Tasbih</small></button>
+      <button class="nav" data-tab="alphabet" onclick="openTab('alphabet')">ا<small>ABC</small></button>
+      <button class="nav" data-tab="settings" onclick="openTab('settings')">⚙<small>Mehr</small></button>
+    </nav>
+  </main>
+
+  <script src="data/app-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

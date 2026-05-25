@@ -1,0 +1,16 @@
+{
+  "name": "Deen — Islam App",
+  "short_name": "Deen",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#120807",
+  "theme_color": "#120807",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
